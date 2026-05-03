@@ -1,21 +1,217 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const description =
+  'A local daemon that indexes a Markdown directory and exposes search ' +
+  '(filesystem, content, semantic) and change events to any consumer — ' +
+  'most commonly an AI agent connected via MCP.';
 ---
 
-<BaseLayout title="astro-bones">
+<BaseLayout title="Hypomnema" description={description}>
   <main>
-    <h1>astro-bones</h1>
-    <p>
-      This is the skeleton placeholder. Replace this page when building a real
-      site. See <code>docs/spin-up-site.md</code> for the checklist.
-    </p>
+    <header class="hero">
+      <div class="lockup">
+        <img src="/logo.svg" alt="" width="64" height="64" class="symbol" />
+        <span class="wordmark">hypomnema</span>
+      </div>
+      <p class="epigraph">
+        <span class="epigraph-quote"
+          >"a material memory of things read, heard, or thought"</span
+        >
+        <span class="epigraph-attribution"
+          >— Foucault, on the hypomnemata of the ancient Greeks</span
+        >
+      </p>
+    </header>
+
+    <section class="positioning">
+      <p>
+        A local daemon that indexes a Markdown directory and exposes search —
+        filesystem, content, semantic — and change events to any consumer.
+        Most commonly: an AI agent connected via MCP.
+      </p>
+    </section>
+
+    <section class="install">
+      <h2>
+        Install <span class="version">v0.x · early access</span>
+      </h2>
+
+      <div class="install-method">
+        <p class="install-label">Universal</p>
+        <pre><code>curl -fsSL https://gethmn.io/install.sh | sh</code></pre>
+      </div>
+
+      <div class="install-method">
+        <p class="install-label">Homebrew</p>
+        <pre><code>brew install hypomnema/tap/hypomnema</code></pre>
+      </div>
+
+      <div class="install-method">
+        <p class="install-label">Cargo</p>
+        <pre><code>cargo install hypomnema</code></pre>
+      </div>
+    </section>
+
+    <footer class="bottom-links">
+      <a href="https://github.com/gethmn/hypomnema">View on GitHub →</a>
+    </footer>
   </main>
 </BaseLayout>
 
-<style>
+<style is:global>
+  :root {
+    --color-slate-blue: #5a7185;
+    --color-slate-gray: #4a5568;
+    --color-paper: #ffffff;
+    --color-code-bg: #f4f6f8;
+    --color-code-border: #e2e6ea;
+  }
+
+  body {
+    color: var(--color-slate-gray);
+    background: var(--color-paper);
+  }
+
   main {
     max-width: 36rem;
-    margin: 4rem auto;
-    padding: 0 1.5rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .symbol {
+    display: block;
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .wordmark {
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: var(--color-slate-blue);
+    letter-spacing: -0.015em;
+    line-height: 1;
+  }
+
+  .epigraph {
+    max-width: 28rem;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .epigraph-quote {
+    font-style: italic;
+    color: var(--color-slate-gray);
+  }
+
+  .epigraph-attribution {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--color-slate-gray);
+    opacity: 0.7;
+  }
+
+  .positioning {
+    margin-bottom: 3.5rem;
+  }
+
+  .positioning p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-slate-blue);
+    margin: 0;
+  }
+
+  .install {
+    margin-bottom: 3rem;
+  }
+
+  .install h2 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-slate-gray);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 1.5rem;
+  }
+
+  .version {
+    display: inline-block;
+    margin-left: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    opacity: 0.55;
+  }
+
+  .install-method {
+    margin-bottom: 1.25rem;
+  }
+
+  .install-method:last-child {
+    margin-bottom: 0;
+  }
+
+  .install-label {
+    font-size: 0.85rem;
+    color: var(--color-slate-gray);
+    opacity: 0.75;
+    margin: 0 0 0.4rem;
+  }
+
+  .install-method pre {
+    background: var(--color-code-bg);
+    border: 1px solid var(--color-code-border);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    margin: 0;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    color: var(--color-slate-gray);
+  }
+
+  .bottom-links {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-code-border);
+  }
+
+  .bottom-links a {
+    color: var(--color-slate-blue);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .bottom-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    main {
+      padding: 2.5rem 1.25rem;
+    }
+    .wordmark {
+      font-size: 2rem;
+    }
+    .symbol {
+      width: 3.25rem;
+      height: 3.25rem;
+    }
+    .positioning p {
+      font-size: 1rem;
+    }
   }
 </style>
